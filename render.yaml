@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: aulahub
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix client install && npm --prefix client run build
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_DEMO_SWITCH
+        value: "false"
+      - key: SEED_DEMO
+        value: "false"
+      - key: ALLOW_PUBLIC_REGISTER
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
